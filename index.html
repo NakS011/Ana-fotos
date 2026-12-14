@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana 2.0 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa-principal: #f43f5e;
+      --rosa-escuro: #e11d48;
+      --rosa-suave: #fff1f2;
+      --rosa-borda: #fecdd3;
+      --texto: #374151;
+      --texto-suave: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 50%, #fef3c7 100%);
+      color: var(--texto);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 28px 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 45px rgba(244, 63, 94, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+      text-align: center;
+    }
+
+    .icone-topo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #fb7185, #f43f5e);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);
+      transform: rotate(-4deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .subtitulo {
+      margin: 4px 0 18px;
+      font-size: 14px;
+      color: var(--texto-suave);
+    }
+
+    /* Separadores (Tabs) */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f3f4f6;
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--texto-suave);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.ativa {
+      background: white;
+      color: var(--rosa-escuro);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Campo de senha */
+    .input-grupo {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-grupo span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border: 2px solid #f3f4f6;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--texto);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: #fda4af;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1);
+    }
+
+    .secao { display: none; }
+    .secao.ativa { display: block; }
+
+    /* Zona de upload */
+    .drop-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 24px 16px;
+      border: 2px dashed var(--rosa-borda);
+      border-radius: 20px;
+      background: var(--rosa-suave);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drop-zone:hover, .drop-zone.ativo {
+      background: #ffe4e6;
+      border-color: var(--rosa-principal);
+      transform: translateY(-2px);
+    }
+
+    .drop-zone .emoji { font-size: 26px; }
+    .drop-zone strong { font-size: 15px; color: var(--rosa-escuro); }
+    .drop-zone small { font-size: 12px; color: var(--texto-suave); }
+    #fotos { display: none; }
+
+    /* Grelhas (Preview e Galeria) */
+    .contador {
+      display: none;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rosa-escuro);
+      text-align: left;
+    }
+
+    .grelha {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f3f4f6;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      animation: popIn 0.25s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb .btn-acao {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.7);
+      color: white;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .thumb .btn-acao:hover {
+      background: var(--rosa-escuro);
+      transform: scale(1.08);
+    }
+
+    /* Barra de progresso */
+    .progresso-wrapper {
+      display: none;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .progresso-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+    }
+
+    .progresso-barra-fundo {
+      width: 100%;
+      height: 10px;
+      background: #f3f4f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progresso-barra {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Botões */
+    .btn-principal {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+    }
+
+    .btn-principal:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-principal:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #estado {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 20px;
+      border-radius: 12px;
+    }
+
+    #estado.sucesso {
+      color: #047857;
+      background: #ecfdf5;
+      padding: 10px 14px;
+    }
+
+    #estado.erro {
+      color: #be123c;
+      background: #fff1f2;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icone-topo">📸</div>
+    <h1>Ana 2.0</h1>
+    <p class="subtitulo">As nossas fotos sempre à mão 💌</p>
+
+    <div class="tabs">
+      <button class="tab-btn ativa" id="tabEnviar" onclick="mudarTab('enviar')">Enviar 📸</button>
+      <button class="tab-btn" id="tabGaleria" onclick="mudarTab('galeria')">Galeria 📥</button>
+    </div>
+
+    <div class="input-grupo">
+      <span>🔒</span>
+      <input type="password" id="senha" placeholder="Código secreto">
+    </div>
+
+    <!-- SECÇÃO DE ENVIAR -->
+    <div class="secao ativa" id="secaoEnviar">
+      <label for="fotos" class="drop-zone" id="dropZone">
+        <span class="emoji">✨</span>
+        <strong>Toca para escolher fotos</strong>
+        <small>Podes selecionar várias de uma vez</small>
+      </label>
+      <input type="file" id="fotos" accept="image/*" multiple>
+
+      <div class="contador" id="contador"></div>
+      <div class="grelha" id="preview"></div>
+
+      <div class="progresso-wrapper" id="progressoWrapper">
+        <div class="progresso-info">
+          <span>A enviar memórias...</span>
+          <span id="progressoTexto">0%</span>
+        </div>
+        <div class="progresso-barra-fundo">
+          <div class="progresso-barra" id="progressoBarra"></div>
+        </div>
+      </div>
+
+      <button class="btn-principal" id="btnEnviar" onclick="enviar()">Enviar Fotos 💖</button>
+    </div>
+
+    <!-- SECÇÃO DE GALERIA / DOWNLOAD -->
+    <div class="secao" id="secaoGaleria">
+      <button class="btn-principal" style="margin-top: 0;" onclick="carregarGaleria()">Atualizar Galeria 🔄</button>
+      <div class="grelha" id="galeria"></div>
+    </div>
+
+    <div id="estado"></div>
+  </div>
+
+  <script>
+    // Substitui pelo link do Cloudflare Tunnel (SEM barra "/" no final)
+    const URL_BASE = 'https://O-TEU-LINK.trycloudflare.com';
+
+    const inputFotos = document.getElementById('fotos');
+    const dropZone = document.getElementById('dropZone');
+    const preview = document.getElementById('preview');
+    const galeria = document.getElementById('galeria');
+    const contador = document.getElementById('contador');
+    const estado = document.getElementById('estado');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const progressoWrapper = document.getElementById('progressoWrapper');
+    const progressoBarra = document.getElementById('progressoBarra');
+    const progressoTexto = document.getElementById('progressoTexto');
+
+    let ficheirosSelecionados = [];
+
+    function mostrarEstado(texto, tipo = '') {
+      estado.textContent = texto;
+      estado.className = tipo;
+    }
+
+    function mudarTab(tab) {
+      mostrarEstado('');
+      document.getElementById('tabEnviar').classList.toggle('ativa', tab === 'enviar');
+      document.getElementById('tabGaleria').classList.toggle('ativa', tab === 'galeria');
+      document.getElementById('secaoEnviar').classList.toggle('ativa', tab === 'enviar');
+      document.getElementById('secaoGaleria').classList.toggle('ativa', tab === 'galeria');
+
+      if (tab === 'galeria' && document.getElementById('senha').value) {
+        carregarGaleria();
+      }
+    }
+
+    // --- LÓGICA DE UPLOAD ---
+    function adicionarFicheiros(lista) {
+      const novos = Array.from(lista).filter(f => f.type.startsWith('image/'));
+      novos.forEach(file => {
+        ficheirosSelecionados.push({ file, url: URL.createObjectURL(file) });
+      });
+      mostrarEstado('');
+      progressoWrapper.style.display = 'none';
+      atualizarPreview();
+    }
+
+    function removerFicheiro(index) {
+      URL.revokeObjectURL(ficheirosSelecionados[index].url);
+      ficheirosSelecionados.splice(index, 1);
+      atualizarPreview();
+    }
+
+    function atualizarPreview() {
+      preview.innerHTML = '';
+      if (!ficheirosSelecionados.length) {
+        contador.style.display = 'none';
+        return;
+      }
+
+      contador.style.display = 'block';
+      const n = ficheirosSelecionados.length;
+      contador.textContent = `${n} ${n === 1 ? 'foto selecionada' : 'fotos selecionadas'}`;
+
+      ficheirosSelecionados.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'thumb';
+
+        const img = document.createElement('img');
+        img.src = item.url;
+
+        const btnX = document.createElement('button');
+        btnX.className = 'btn-acao';
+        btnX.innerHTML = '&times;';
+        btnX.onclick = () => removerFicheiro(index);
+
+        div.appendChild(img);
+        div.appendChild(btnX);
+        preview.appendChild(div);
+      });
+    }
+
+    inputFotos.addEventListener('change', () => {
+      adicionarFicheiros(inputFotos.files);
+      inputFotos.value = '';
+    });
+
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('ativo'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('ativo'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('ativo');
+      adicionarFicheiros(e.dataTransfer.files);
+    });
+
+    function enviar() {
+      const senha = document.getElementById('senha').value;
+      if (!ficheirosSelecionados.length) {
+        mostrarEstado('Escolhe pelo menos uma foto primeiro 📸', 'erro');
+        return;
+      }
+
+      const formData = new FormData();
+      ficheirosSelecionados.forEach(item => formData.append('fotos', item.file));
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'A enviar...';
+      mostrarEstado('');
+      progressoWrapper.style.display = 'block';
+      progressoBarra.style.width = '0%';
+      progressoTexto.textContent = '0%';
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${URL_BASE}/upload`);
+      xhr.setRequestHeader('x-senha', senha);
+
+      xhr.upload.onprogress = (evento) => {
+        if (evento.lengthComputable) {
+          const pct = Math.round((evento.loaded / evento.total) * 100);
+          progressoBarra.style.width = `${pct}%`;
+          progressoTexto.textContent = `${pct}%`;
+        }
+      };
+
+      xhr.onload = () => {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar Fotos 💖';
+        try {
+          const dados = JSON.parse(xhr.responseText);
+          if (xhr.status >= 200 && xhr.status < 300) {
+            mostrarEstado(`${dados.mensagem} ✨`, 'sucesso');
+            ficheirosSelecionados.forEach(item => URL.revokeObjectURL(item.url));
+            ficheirosSelecionados = [];
+            atualizarPreview();
+          } else {
+            mostrarEstado(dados.erro || 'Erro no envio.', 'erro');
+          }
+        } catch {
+          mostrarEstado('Resposta inesperada do servidor.', 'erro');
+        }
+      };
+
+      xhr.onerror = () => {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar Fotos 💖';
+        mostrarEstado('Não foi possível ligar ao PC. O servidor está ligado?', 'erro');
+      };
+
+      xhr.send(formData);
+    }
+
+    // --- LÓGICA DA GALERIA E DOWNLOAD ---
+    async function carregarGaleria() {
+      const senha = document.getElementById('senha').value;
+      if (!senha) {
+        mostrarEstado('Escreve o código secreto primeiro 🔒', 'erro');
+        return;
+      }
+
+      mostrarEstado('A carregar fotos...');
+      galeria.innerHTML = '';
+
+      try {
+        const res = await fetch(`${URL_BASE}/fotos`, {
+          headers: { 'x-senha': senha }
+        });
+        const dados = await res.json();
+
+        if (!res.ok) {
+          mostrarEstado(dados.erro || 'Erro ao carregar galeria.', 'erro');
+          return;
+        }
+
+        if (!dados.fotos.length) {
+          mostrarEstado('A pasta Ana 2.0 ainda não tem fotos 📸');
+          return;
+        }
+
+        mostrarEstado('');
+        const senhaCodificada = encodeURIComponent(senha);
+
+        dados.fotos.forEach(nome => {
+          const nomeCodificado = encodeURIComponent(nome);
+          const urlVer = `${URL_BASE}/fotos/${nomeCodificado}?senha=${senhaCodificada}`;
+          const urlDownload = `${URL_BASE}/fotos/${nomeCodificado}?download=1&senha=${senhaCodificada}`;
+
+          const div = document.createElement('div');
+          div.className = 'thumb';
+
+          const img = document.createElement('img');
+          img.src = urlVer;
+          img.loading = 'lazy';
+          img.alt = nome;
+
+          const linkDownload = document.createElement('a');
+          linkDownload.className = 'btn-acao';
+          linkDownload.href = urlDownload;
+          linkDownload.download = nome;
+          linkDownload.title = 'Fazer download';
+          linkDownload.innerHTML = '⬇';
+
+          div.appendChild(img);
+          div.appendChild(linkDownload);
+          galeria.appendChild(div);
+        });
+      } catch {
+        mostrarEstado('Não foi possível ligar ao PC. O servidor está ligado?', 'erro');
+      }
+    }
+  </script>
+</body>
+</html>
